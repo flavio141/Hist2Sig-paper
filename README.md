@@ -127,7 +127,7 @@ python src/extract_features_no_norm_optimized.py \
     --features <features dir>
 ```
 
-The longest step. Each patch is encoded with **H-optimus-1**, with no stain
+The longest step. Each patch is encoded with **H-optimus-1**, with stain
 normalization, which is how the features for the released model were produced.
 The script writes one `.pt` file per slide with the format expected by the
 inference and explainability scripts:
