@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <em>Predicting mutational signature exposures from H&amp;E whole-slide images</em><br>
-  <sub>Figure rendered from <a href="assets/Hist2sig.pdf">Hist2sig.pdf</a> — open the PDF for the vector original.</sub>
+  <em>Predicting mutational signature exposures from H&amp;E whole-slide images</em>
 </p>
 
 <p align="center">
@@ -99,10 +98,13 @@ each WSI, used to drive the resizing step. Slides that fail are logged under
 python src/resize_wsi_cpu.py
 ```
 
-Resizes every WSI into `dataset_20x` (by default starting from 20x with a
-downsample factor of 9) and optionally deletes the originals with
-`--delete_original True`. Slides that fail are kept and logged in
-`failed_wsi.txt`. The script uses all available CPU cores.
+Brings every WSI in `--dataset` (default `dataset`) to an effective 20x
+magnification and writes it to `dataset_20x/` as a pyramidal TIFF. Slides scanned
+at 40x, and 20x slides whose metadata report ~0.25 µm/pixel, are downsampled by a
+factor of 2; true 20x slides are rewritten unchanged. Slides at other
+magnifications are listed in `not_resized_WSI.csv`, failures in
+`failed_WSI.txt`. Add `--delete_original True` to remove the originals after
+resizing. The script runs 20 parallel CPU workers.
 
 ### Step 3 — Extract patches
 
@@ -127,7 +129,7 @@ python src/extract_features_no_norm_optimized.py \
     --features <features dir>
 ```
 
-The longest step. Each patch is encoded with **H-optimus-1**, with stain
+The longest step. Each patch is encoded with **H-optimus-1**, with Vahadane stain
 normalization, which is how the features for the released model were produced.
 The script writes one `.pt` file per slide with the format expected by the
 inference and explainability scripts:

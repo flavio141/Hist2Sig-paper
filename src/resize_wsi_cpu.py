@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from resize_utils import resize_wsi_to_20x, force_memory_cleanup
 
 parser = argparse.ArgumentParser(description="Resize WSI images to 20x magnification.")
-parser.add_argument("--dataset", type=str, default="dataset_corrupted", help="Dataset folder")
+parser.add_argument("--dataset", type=str, default="dataset", help="Dataset folder")
 parser.add_argument("--reduce_memory", type=bool, default=False, help="Reduce memory usage during processing.")
 parser.add_argument("--delete_original", type=bool, default=False, help="Delete original WSI files after resizing.")
 parser.add_argument("--status_file", type=str, default="resizing_status.csv", help="Path to the status file.")

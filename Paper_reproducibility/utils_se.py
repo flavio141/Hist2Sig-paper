@@ -116,7 +116,7 @@ COHORT_PALETTE = {'TCGA': '#3B6FB6', 'CPTAC': '#E07A2B'}
 
 def _viridis_r():
     """Deferred lookup so importing the module never touches the colormap API."""
-    return plt.cm.get_cmap("viridis_r")
+    return matplotlib.colormaps["viridis_r"]
 
 
 def model_colors():
@@ -489,12 +489,12 @@ def plot_pearson_bubble_tcga(true_activities, pred_f_activities,
     records = []
     for tumor in tumors_to_plot:
         idx      = np.where((project_ids == tumor).values)[0]
-        true_raw = df_true.iloc[idx][all_sigs].reset_index(drop=True)
-        pred_raw = df_pred.iloc[idx][all_sigs].reset_index(drop=True)
-        t_norm, p_norm = normalize_by_sample(true_raw, pred_raw, all_sigs)
+        # Pearson r on the absolute exposures (counts), as described in the paper.
+        true_raw = df_true.iloc[idx][all_sigs].reset_index(drop=True).astype(float)
+        pred_raw = df_pred.iloc[idx][all_sigs].reset_index(drop=True).astype(float)
 
         for sig in all_sigs:
-            t_v, p_v = t_norm[sig], p_norm[sig]
+            t_v, p_v = true_raw[sig], pred_raw[sig]
             n = len(t_v)
             if n >= min_n and t_v.std() > 0 and p_v.std() > 0:
                 r, pval = pearsonr(t_v, p_v)
